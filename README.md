@@ -7,7 +7,9 @@ This repository holds the official plugin market index for [Melon Work](https://
 ## How it works
 
 - `index.json` is the market index (schema version 1). It is served as a static file through GitHub Pages: `https://melon-work.github.io/melon-market/index.json`.
-- Plugin packages are standard zip files named `<name>-<version>-<platform>.zip`. Official packages are released with the plugins themselves: the Water suite on the releases of the [water](https://github.com/melon-work/water/releases) repository, and `melon-help` and `ai-claude` on the releases of the [melon-plugins](https://github.com/melon-work/melon-plugins/releases) repository. Each `artifacts[]` entry in the index gives the download URL together with the SHA-256 checksum and the size in bytes.
+- Plugin packages are standard zip files named `<name>-<version>-<platform>.zip`. Official packages are released with the plugins themselves: the Water suite on the releases of the [water](https://github.com/melon-work/water/releases) repository, `melon-help` and `ai-claude` on the releases of the [melon-plugins](https://github.com/melon-work/melon-plugins/releases) repository, and Cloud Tunnel on the releases of the [melon-remote](https://github.com/melon-work/melon-remote/releases) repository. Each `artifacts[]` entry in the index gives the download URL together with the SHA-256 checksum and the size in bytes.
+- A plugin with no binary of its own, such as `melon-help`, is published for the platform `any`.
+- A `bundles[]` entry groups plugins that belong together, so that the **Market** tab shows them as one card with an "install all" button. The Water suite is one bundle.
 - The Melon Work back end checks the SHA-256 checksum of every download before it unpacks the package, and refuses to install a package whose checksum does not match the index.
 
 ## Pointing a Melon Work installation at this market
@@ -39,4 +41,4 @@ A submission must satisfy these rules:
 
 ## Status
 
-The index is empty for now. Official plugins will be published with the first public release of Melon Work.
+The index lists the official plugins: the Water suite (eleven plugins, also offered as one bundle), `melon-help`, `ai-claude`, and Cloud Tunnel. They are published with each public release of Melon Work. The packages published so far are for Windows x64.

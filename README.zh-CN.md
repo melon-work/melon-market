@@ -7,7 +7,9 @@
 ## 工作方式
 
 - `index.json` 是市场索引（schema 版本 1），以静态文件的形式经 GitHub Pages 提供：`https://melon-work.github.io/melon-market/index.json`。
-- 插件包是标准 zip 文件，命名为 `<名称>-<版本>-<平台>.zip`。官方插件包随插件本身发布：Water 套件挂在 [water](https://github.com/melon-work/water/releases) 仓库的 Releases，melon-help 与 ai-claude 挂在 [melon-plugins](https://github.com/melon-work/melon-plugins/releases) 仓库的 Releases。索引里每条 `artifacts[]` 给出下载地址，以及 SHA-256 校验和与字节数。
+- 插件包是标准 zip 文件，命名为 `<名称>-<版本>-<平台>.zip`。官方插件包随插件本身发布：Water 套件挂在 [water](https://github.com/melon-work/water/releases) 仓库的 Releases，melon-help 与 ai-claude 挂在 [melon-plugins](https://github.com/melon-work/melon-plugins/releases) 仓库的 Releases，Cloud Tunnel 挂在 [melon-remote](https://github.com/melon-work/melon-remote/releases) 仓库的 Releases。索引里每条 `artifacts[]` 给出下载地址，以及 SHA-256 校验和与字节数。
+- 没有自己可执行文件的插件（如 melon-help）按平台 `any` 发布。
+- `bundles[]` 的一条把同属一组的插件归在一起，「市场」页把它们显示为一张卡片，带「全部安装」按钮。Water 套件就是一个这样的组。
 - Melon Work 后端在解包前校验每次下载的 SHA-256，校验和与索引不符的包不会被安装。
 
 ## 让 Melon Work 指向本市场
@@ -39,4 +41,4 @@ index_url = "https://melon-work.github.io/melon-market/index.json"
 
 ## 当前状态
 
-索引暂时为空。官方插件将随 Melon Work 的首个公开版本发布。
+索引收录的是官方插件：Water 套件（十一个插件，另作为一个整体提供）、melon-help、ai-claude 和 Cloud Tunnel。它们随 Melon Work 的每个公开版本发布。目前已发布的包是 Windows x64 的。
